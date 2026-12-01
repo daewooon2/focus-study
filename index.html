@@ -293,7 +293,7 @@
 <section id="s-intro" class="screen active">
   <div class="overline">01 — 참여 동의</div>
   <h1>온라인 강의 집중도 연구</h1>
-  <p class="sub">참여해 주셔서 감사합니다. 총 소요 시간은 약 20분입니다. 아래 내용을 읽고 동의 여부를 선택해 주세요.</p>
+  <p class="sub">참여해 주셔서 감사합니다. 총 소요 시간은 약 17분입니다. 아래 내용을 읽고 동의 여부를 선택해 주세요.</p>
 
   <div class="card">
     <h3>연구 목적</h3>
@@ -304,8 +304,8 @@
   <div class="card">
     <h3>수집하는 정보</h3>
     <ul>
-      <li><b>웹캠 영상과 소리</b> — 얼굴 및 상체, 약 15분 (마이크 소리는 시간 정렬 확인용)</li>
-      <li><b>응답 기록</b> — 집중 상태 자기보고, 곱셈 문제의 선택과 응답 시간, 강의 내용 문제 응답</li>
+      <li><b>웹캠 영상과 소리</b> — 얼굴 및 상체, 약 14분 (마이크 소리는 시간 정렬 확인용)</li>
+      <li><b>응답 기록</b> — 곱셈 문제의 선택과 응답 시간, 강의 내용 문제 응답</li>
       <li><b>휴대폰 번호</b> — 사례 지급과 제출 파일 확인 용도</li>
       <li><b>(선택) 성별, 연령대, 안경 착용 여부</b> — 데이터가 특정 집단에 치우치지 않았는지 확인하는 용도</li>
     </ul>
@@ -414,16 +414,17 @@
 <section id="s-brief" class="screen">
   <div class="overline">03 — 진행 순서</div>
   <h1>이렇게 진행됩니다</h1>
-  <p class="sub">두 파트로 나뉘며, 파트마다 5분짜리 강의를 하나씩 봅니다. 파트 순서는 사람마다 다릅니다.</p>
+  <p class="sub">두 파트로 나뉘며, 파트마다 5분짜리 강의를 하나씩 봅니다. 두 파트는 같은 방식이고, 강의 순서는 사람마다 다릅니다.</p>
 
   <div class="card">
-    <h3>두 파트</h3>
+    <h3>각 파트 순서 (두 번 반복)</h3>
     <ul>
-      <li><b>계산 파트</b> — 곱셈 문제 10개(보기 3개 중 고르기)를 먼저 풀고, 이어서 바로 강의를 봅니다. 강의 중에도 같은 문제가 가끔 나타납니다. 강의가 끝나면 곱셈 문제 10개를 더 풉니다.</li>
-      <li><b>딩 소리 파트</b> — 40초 연습 후 이어서 바로 강의를 봅니다. 강의 중 "딩" 소리가 나면 질문에 답합니다.</li>
-      <li>각 강의가 끝나면 내용 문제 2개를 풉니다.</li>
-      <li>파트를 시작하기 직전에 자세한 방법을 다시 안내합니다.</li>
+      <li><b>곱셈 문제 10개</b> — 영상 없이 보기 3개 중 정답을 고릅니다 (약 1분)</li>
+      <li><b>강의</b> — 강의를 보는 동안에도 같은 곱셈 문제가 가끔 나타납니다 (강의당 10개)</li>
+      <li><b>내용 문제 2개</b></li>
+      <li><b>곱셈 문제 10개</b> — 처음과 같은 과제 (약 1분)</li>
     </ul>
+    <p style="font-size:14px">파트를 시작하기 직전에 자세한 방법을 다시 안내합니다.</p>
   </div>
 
   <div class="warn">
@@ -552,11 +553,13 @@ const CONFIG = {
   practiceEventSec: 15,       // 연습 영상에서 이벤트 1회 시각
 
   // 본 강의 이벤트 (프로브 또는 계산 문제)
-  eventsPerVideo: 6,          // 영상당 고정 개수 (두 조건을 같게)
-  // 이벤트 시각: 참가자마다 [첫 이벤트 최소 시각, 끝 − tailPaddingSec] 구간에서 무작위로 뽑되 최소 간격을 지킨다.
-  // (이전: 첫 20–30초 + 간격 25–45초 → 사람마다 같은 순번이 거의 같은 장면에 놓였음. 10초 내 겹침 약 60% → 약 30%)
+  // 2026-12-02: 설문(딩 소리) 파트를 없애고 두 강의 모두 계산 파트로 바꿈 → 강의 중 문제 6개 → 10개씩 (총 20개)
+  // 최소 간격 20초를 지켜도 두 강의 모두 들어감 (왈처 여유 53초, 매킨타이어 여유 31초)
+  eventsPerVideo: 10,         // 강의 1편당 계산 문제 수
+  // 이벤트 시각: 모든 참가자 같은 고정 일정 (2026-12-02). [첫 이벤트 시각, 끝 − tailPaddingSec]를 n개로 균등 분할.
+  // (11-10판은 참가자마다 무작위 + 최소 간격 20초였음)
   firstEventMinSec: 20,
-  minGapSec: 20,              // 응답 시간(최대 10초) + 다음 이벤트 직전 특징 창(10초)
+  minGapSec: 20,              // 균등 간격이 이보다 짧으면 경고 (응답 최대 10초 + 다음 문제 직전 특징 창 10초)
   tailPaddingSec: 15,         // 구간 끝 이 시간 안에는 이벤트 없음 (계산 문제 제한시간 이상)
 
   // 프로브 (원래 방식)
@@ -605,7 +608,7 @@ const S = {
   math: null,            // 열려 있는 계산 문제
   lastPair: "",
   stopPromise: null, audioCtx: null,
-  meta: { siteVersion:"2026-11-10", quiz:{}, schedules:{}, eventTiming:[] },
+  meta: { siteVersion:"2026-12-02", design:"math_x2_10each", quiz:{}, schedules:{}, eventTiming:[] },
 };
 
 const $ = id => document.getElementById(id);
@@ -696,18 +699,17 @@ checkConsent();
 ["agree","agreePortrait","agreeOpen","agreeCollab"].forEach(id => $(id).addEventListener("change", checkConsent));
 $("pid").addEventListener("input", checkConsent);
 
-/* 조건 배정 — 순서(프로브 먼저/계산 먼저) × 영상(어느 강의를 어느 조건에) = 4그룹.
-   전화번호 끝 네 자리로 정한다. 주소 끝에 ?g=0~3 을 붙이면 강제 지정(테스트용). */
+/* 조건 배정 (2026-12-02) — 두 파트 모두 계산 파트. 강의 순서만 사람마다 바꾼다 (g 짝수: 왈처 먼저, 홀수: 매킨타이어 먼저).
+   전화번호 끝 네 자리로 정한다. 주소 끝에 ?g=0~3 을 붙이면 강제 지정(테스트용).
+   (이전 2026-11-10판: 설문(딩 소리) 파트 1개 + 계산 파트 1개, 계산 파트 강의 중 6문제) */
 function assignPlan(pid){
   const forced = new URLSearchParams(location.search).get("g");
   const g = (forced !== null && /^[0-3]$/.test(forced)) ? +forced : (parseInt(pid.slice(-4), 10) % 4);
-  const probeFirst = (g & 1) === 0;
-  const probeVideo = (g & 2) ? "macintyre" : "walzer";
-  const mathVideo  = probeVideo === "walzer" ? "macintyre" : "walzer";
-  const a = { condition:"probe", video:probeVideo };
-  const b = { condition:"math",  video:mathVideo  };
+  const walzerFirst = (g & 1) === 0;
+  const a = { condition:"math", video:"walzer" };
+  const b = { condition:"math", video:"macintyre" };
   S.group = g;
-  S.plan = probeFirst ? [a, b] : [b, a];
+  S.plan = walzerFirst ? [a, b] : [b, a];
   S.meta.group = g;
   S.meta.plan = S.plan;
   S.meta.groupForced = forced !== null;
@@ -908,11 +910,13 @@ function blockIntro(blk, blockNo){
   }
   return {
     over:`파트 ${blockNo} / 2`, title:"계산 문제를 풀고, 이어서 강의를 봅니다",
-    sub:"계산 10문제가 끝나면 이어서 바로 5분 강의가 시작됩니다. 이 파트에서는 소리가 나지 않습니다.",
+    sub: blockNo === 1
+      ? "계산 10문제가 끝나면 이어서 바로 5분 강의가 시작됩니다."
+      : "첫 파트와 같은 방식입니다. 다른 강의로 한 번 더 진행합니다.",
     body:`
       <div class="card"><h3>순서</h3><ul>
         <li><b>계산 10문제</b> — 영상 없이 곱셈 문제만 풉니다 (약 1분)</li>
-        <li><b>강의</b> — 강의를 보는 동안에도 같은 곱셈 문제가 가끔 나타납니다</li>
+        <li><b>강의</b> — 강의를 보는 동안에도 같은 곱셈 문제가 가끔 나타납니다 (10개)</li>
         <li><b>내용 문제 2개</b></li>
         <li><b>계산 10문제</b> — 처음과 같은 과제 (약 1분)</li>
       </ul></div>
@@ -966,22 +970,18 @@ function ding(){
   o.start(); o.stop(ac.currentTime + 0.4);
 }
 
-/* 이벤트 시각: 개수 고정, 구간 전체에서 균등 무작위, 최소 간격 보장, 끝부분 여유 확보.
-   방법: 남는 여유 시간(room)에서 n개를 균등하게 뽑아 정렬한 뒤 i번째에 i × 최소 간격을 더한다.
-   → 최소 간격을 지키는 모든 배치가 같은 확률로 나온다. */
+/* 이벤트 시각 (2026-12-02): 모든 참가자에게 같은 고정 일정.
+   [첫 이벤트 시각, 끝 − tailPaddingSec] 구간에 n개를 같은 간격으로 놓는다 (무작위 없음).
+   → 같은 순번 문제가 모든 사람에게 같은 장면에 놓여, 같은 시각 다른 사람 평균을 빼는 장면 보정이 정확해진다.
+   왈처(268초): 20, 45.89, … 253초 (간격 25.89초) / 매킨타이어(246초): 20, 43.44, … 231초 (간격 23.44초) */
 function buildSchedule(duration){
   const T = CONFIG.testMode ? CONFIG.test : null;
   const n = T ? T.events : CONFIG.eventsPerVideo;
   const lo = T ? T.firstSec : CONFIG.firstEventMinSec;
-  const g = T ? T.gapMin : CONFIG.minGapSec;
   const limit = duration - (T ? 5 : CONFIG.tailPaddingSec);
-  const room = limit - lo - (n - 1) * g;
-  if(room < 0){
-    // 구간이 너무 짧으면 균등 배치
-    return Array.from({length:n}, (_, i) => Math.round((lo + i*(limit - lo)/Math.max(1,n-1))*100)/100);
-  }
-  const u = Array.from({length:n}, () => Math.random() * room).sort((a, b) => a - b);
-  return u.map((x, i) => Math.round((lo + x + i * g) * 100) / 100);
+  const step = n > 1 ? (limit - lo) / (n - 1) : 0;
+  if(!T && step < CONFIG.minGapSec) console.warn("이벤트 간격이 최소 간격보다 짧음", step);
+  return Array.from({length:n}, (_, i) => Math.round((lo + i * step) * 100) / 100);
 }
 
 /* ── YouTube IFrame API ── */
@@ -1425,7 +1425,7 @@ function prepareDownloads(){
   S.meta.eventSummary = summarize(S.events);
   S.meta.config = {
     mathFormat:"multiple_choice_3", mathTimeoutSec:CONFIG.mathTimeoutSec,
-    scheduleMethod:"uniform_min_gap", firstEventMinSec:CONFIG.firstEventMinSec,
+    scheduleMethod:"fixed_even_same_for_all", firstEventMinSec:CONFIG.firstEventMinSec,
     minGapSec:CONFIG.minGapSec, tailPaddingSec:CONFIG.tailPaddingSec,
     videoPausesDuringEvents:false,
     probeWindowSec:CONFIG.probeWindowSec, eventsPerVideo:CONFIG.eventsPerVideo,
